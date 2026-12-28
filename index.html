@@ -131,3 +131,813 @@
             cursor: pointer;
             white-space: nowrap;
             transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-1px);
+            border-color: var(--primary);
+        }
+
+        /* Glass Card */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 84px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 38px 28px;
+        }
+
+        .avatar {
+            width: 152px;
+            height: 152px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--card-border);
+            box-shadow: 0 10px 26px rgba(91, 77, 245, 0.28);
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tag {
+            background: var(--surface-soft);
+            border: 1px solid var(--card-border);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 13px;
+            border-radius: 12px;
+        }
+
+        /* Section Header */
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+
+        .section-code {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        /* Personal Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .info-item {
+            background: var(--surface-soft);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Achievements Split Grid (IELTS + HSG Hóa) */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 18px;
+        }
+
+        .ach-card {
+            background: var(--surface-soft);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ach-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .ach-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .ach-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .video-box {
+            display: flex;
+            justify-content: center;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        iframe {
+            border: none;
+            border-radius: 14px;
+            max-width: 100%;
+        }
+
+        /* Placeholder slot */
+        .award-slot {
+            position: relative;
+            width: 100%;
+            min-height: 360px;
+            border-radius: 14px;
+            border: 2px dashed rgba(91, 77, 245, 0.45);
+            background: var(--card-bg);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .award-slot img {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .award-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .award-placeholder strong {
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .award-placeholder code {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* Club Card */
+        .club-box {
+            background: linear-gradient(135deg, #2a2459, #4a3bb8);
+            color: #fff;
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .club-box h3 {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .club-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 14px;
+            color: #dcd8ff;
+            margin-bottom: 18px;
+        }
+
+        .club-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 12px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #2a2459;
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        /* Club Activities */
+        .club-activities-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 22px 0 14px;
+            color: var(--text);
+        }
+
+        .club-activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .activity-card {
+            background: var(--surface-soft);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .activity-img-slot {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .activity-img-slot.is-placeholder {
+            border: 2px dashed rgba(91, 77, 245, 0.4);
+            padding: 14px;
+        }
+
+        .activity-img-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .activity-name {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.5;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .activity-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 14px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .activity-link:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        /* Hobbies Split: Game & Music */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 18px;
+        }
+
+        .hobby-card {
+            background: var(--surface-soft);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hobby-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .music-slot {
+            flex: 1;
+            min-height: 220px;
+            border-radius: 14px;
+            border: 2px dashed rgba(91, 77, 245, 0.4);
+            background: var(--card-bg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .music-slot strong {
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .music-slot code {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* Gallery 4 slots (2x2) */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-slot {
+            position: relative;
+            height: 270px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            background: var(--surface-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .gallery-slot.is-placeholder {
+            border: 2px dashed rgba(91, 77, 245, 0.4);
+            padding: 16px;
+        }
+
+        .gallery-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-slot img:hover {
+            transform: scale(1.04);
+        }
+
+        .slot-hint {
+            color: var(--text-muted);
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .slot-hint strong {
+            color: var(--text);
+        }
+
+        .slot-hint code {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* Future */
+        .yt-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-top: 16px;
+        }
+
+        .yt-wrapper iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text);
+            opacity: 0.9;
+            font-size: 13px;
+            font-weight: 600;
+            padding-top: 6px;
+        }
+
+        @media (max-width: 720px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                padding: 22px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Thanh điều hướng + nút bật/tắt Dark/Light mode -->
+        <nav class="topbar" aria-label="Điều hướng mục">
+            <div class="nav-links">
+                <a href="#thong-tin">Thông tin</a>
+                <a href="#thanh-tich">Thành tích</a>
+                <a href="#clb">CLB</a>
+                <a href="#so-thich">Sở thích</a>
+                <a href="#album">Album</a>
+                <a href="#tuong-lai">Tương lai</a>
+            </div>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Chuyển đổi giao diện sáng tối">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Dark mode</span>
+            </button>
+        </nav>
+
+        <!-- HERO -->
+        <header class="card hero">
+            <img src="3.jpg" alt="Avatar Nguyễn Đoàn Hải Ninh" class="avatar">
+            <h1>Nguyễn Đoàn Hải Ninh</h1>
+            <div class="quick-tags">
+                <span class="tag">🎓 12A4</span>
+                <span class="tag">🎂 07/10/2009</span>
+            </div>
+        </header>
+
+        <!-- 01. THÔNG TIN CÁ NHÂN -->
+        <section class="card" id="thong-tin">
+            <div class="section-head">
+                <h2 class="section-title">Thông tin cá nhân</h2>
+                <span class="section-code">01 / PROFILE</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Họ và tên</div>
+                    <div class="info-value">Nguyễn Đoàn Hải Ninh</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Biệt danh</div>
+                    <div class="info-value">Nicotin hoặc Ni</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Tuổi</div>
+                    <div class="info-value">17</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Sinh nhật</div>
+                    <div class="info-value">07/10/2009</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Lớp</div>
+                    <div class="info-value">12A4</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Môn học yêu thích</div>
+                    <div class="info-value">Hóa học &amp; Tiếng Anh</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. THÀNH TÍCH -->
+        <section class="card" id="thanh-tich">
+            <div class="section-head">
+                <h2 class="section-title">Thành tích học tập</h2>
+                <span class="section-code">02 / AWARDS</span>
+            </div>
+            <div class="achievements-grid">
+                <article class="ach-card">
+                    <div class="ach-top">
+                        <h3 class="ach-title">Chứng chỉ Tiếng Anh</h3>
+                        <span class="ach-pill">7.0 IELTS</span>
+                    </div>
+                    <div class="video-box">
+                        <iframe
+                            height="520"
+                            width="300"
+                            src="https://www.tiktok.com/player/v1/7677926766463257874?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                            title="finale #ielts #idp"
+                            allowfullscreen
+                            loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <article class="ach-card">
+                    <div class="ach-top">
+                        <h3 class="ach-title">HSG cấp Thành phố — Hóa học</h3>
+                        <span class="ach-pill">Giải Nhì</span>
+                    </div>
+                    <div class="award-slot" id="hsgAwardSlot">
+                        <img
+                            src="hsg-hoa.jpg"
+                            alt="Ảnh giải Nhì kỳ thi học sinh giỏi cấp thành phố môn Hóa học"
+                            onload="document.getElementById('hsgFallback').style.display='none';"
+                            onerror="this.style.display='none';">
+                        <div class="award-placeholder" id="hsgFallback">
+                            <strong>Khung chừa ảnh Giải Nhì HSG Hóa học</strong>
+                            <span>Đặt ảnh vào thư mục repo với tên <code>hsg-hoa.jpg</code> để tự hiển thị.</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 03. CÂU LẠC BỘ -->
+        <section class="card" id="clb">
+            <div class="section-head">
+                <h2 class="section-title">Câu lạc bộ</h2>
+                <span class="section-code">03 / CLUB</span>
+            </div>
+            <div class="club-box">
+                <h3>SAGE CLUB HÒN GAI</h3>
+                <div class="club-meta">
+                    <span>📅 Ngày gia nhập: <strong>28/10/2025</strong></span>
+                    <span>📍 Câu lạc bộ giáo dục giới tính, phát triển bản thân</span>
+                </div>
+                <div class="club-actions">
+                    <a href="https://www.facebook.com/hongaisageclub" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        🌐 Fanpage CLB
+                    </a>
+                    <a href="https://www.facebook.com/hongaisageclub/posts/pfbid02MBkfYviiJGT21du1VSPHfcjDCQKp9pAt6ZmzfYYZGTXsABQe4pRQS9zBWJeH5ePel" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                        🎉 Post thông báo trúng tuyển
+                    </a>
+                </div>
+            </div>
+
+            <h3 class="club-activities-title">Các hoạt động của CLB</h3>
+            <div class="club-activities-grid">
+                <article class="activity-card">
+                    <div class="activity-img-slot is-placeholder">
+                        <img
+                            src="clb-1.jpg"
+                            alt="Hoạt động Mừng tháng nâng cao nhận thức về sức khoẻ tinh thần nam giới"
+                            onload="this.parentElement.classList.remove('is-placeholder'); document.getElementById('clb1Hint').style.display='none';"
+                            onerror="this.style.display='none';">
+                        <div class="slot-hint" id="clb1Hint">
+                            <strong>Khung ảnh hoạt động 1</strong>
+                            <span>Thêm file <code>clb-1.jpg</code></span>
+                        </div>
+                    </div>
+                    <p class="activity-name">[MỪNG THÁNG NÂNG CAO NHẬN THỨC VỀ SỨC KHOẺ TINH THẦN NAM GIỚI]</p>
+                    <a href="https://www.facebook.com/hongaisageclub/posts/pfbid0z9z7a6SoVj1nV9ju9vh9aMAVwxDPWKxgKv5SHzchDwggQQDuM26nnPtsHxZYMVjyl" target="_blank" rel="noopener noreferrer" class="activity-link">
+                        🔗 Xem bài viết Facebook
+                    </a>
+                </article>
+
+                <article class="activity-card">
+                    <div class="activity-img-slot is-placeholder">
+                        <img
+                            src="clb-2.jpg"
+                            alt="Chủ đề tháng 1: Safety Pins, Evil Eyes và workshop của chúng tớ"
+                            onload="this.parentElement.classList.remove('is-placeholder'); document.getElementById('clb2Hint').style.display='none';"
+                            onerror="this.style.display='none';">
+                        <div class="slot-hint" id="clb2Hint">
+                            <strong>Khung ảnh hoạt động 2</strong>
+                            <span>Thêm file <code>clb-2.jpg</code></span>
+                        </div>
+                    </div>
+                    <p class="activity-name">🧿[CHỦ ĐỀ THÁNG 1: SAFETY PINS, EVIL EYES VÀ WORKSHOP CỦA CHÚNG TỚ]🧷</p>
+                    <a href="https://www.facebook.com/hongaisageclub/posts/pfbid02xxrWnaoJQd3ZbK2SXNLmCzL9oB1Ne9NSiUtovjsdSwsgnZCwZMmeCEQBhkFx4oswl" target="_blank" rel="noopener noreferrer" class="activity-link">
+                        🔗 Xem bài viết Facebook
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- 04. SỞ THÍCH (GAME + NHẠC) -->
+        <section class="card" id="so-thich">
+            <div class="section-head">
+                <h2 class="section-title">Sở thích</h2>
+                <span class="section-code">04 / HOBBIES</span>
+            </div>
+            <div class="hobbies-grid">
+                <!-- Khúc 1: Game -->
+                <article class="hobby-card">
+                    <div class="ach-top">
+                        <h3 class="ach-title">Game</h3>
+                        <span class="ach-pill">🎮 Corner</span>
+                    </div>
+                    <p>Khoảng thời gian tách khỏi sách vở và đề ôn thi để thư giãn trong thế giới game.</p>
+                    <div class="video-box">
+                        <iframe
+                            height="520"
+                            width="300"
+                            src="https://www.tiktok.com/player/v1/7704257126717295890?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                            title="first time btw #fyp #viral #genshinimpact #mitya"
+                            allowfullscreen
+                            loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <!-- Khúc 2: Nhạc -->
+                <article class="hobby-card">
+                    <div class="ach-top">
+                        <h3 class="ach-title">Âm nhạc</h3>
+                        <span class="ach-pill">🎧 Playlist</span>
+                    </div>
+                    <p>Góc dành cho những bản nhạc hoặc playlist mình hay nghe lúc học bài và nghỉ ngơi.</p>
+                    <div class="music-slot">
+                        <strong>Khung chừa playlist / bài hát yêu thích</strong>
+                        <span>Bạn có thể dán mã nhúng <code>Spotify</code>, <code>YouTube</code> hoặc liệt kê tên vài bài tủ vào đây.</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 05. ALBUM ẢNH (4 Ô) -->
+        <section class="card" id="album">
+            <div class="section-head">
+                <h2 class="section-title">Góc lưu trữ ảnh</h2>
+                <span class="section-code">05 / GALLERY</span>
+            </div>
+            <div class="gallery">
+                <div class="gallery-slot">
+                    <img src="5.jpg" alt="Ảnh 1">
+                </div>
+                <div class="gallery-slot">
+                    <img src="1.jpg" alt="Ảnh 2">
+                </div>
+                <div class="gallery-slot is-placeholder">
+                    <img
+                        src="6.jpg"
+                        alt="Ảnh 3"
+                        onload="this.parentElement.classList.remove('is-placeholder'); document.getElementById('pic6Hint').style.display='none';"
+                        onerror="this.style.display='none';">
+                    <div class="slot-hint" id="pic6Hint">
+                        <strong>Ô ảnh 3</strong>
+                        <span>Thêm file <code>6.jpg</code></span>
+                    </div>
+                </div>
+                <div class="gallery-slot is-placeholder">
+                    <img
+                        src="7.jpg"
+                        alt="Ảnh 4"
+                        onload="this.parentElement.classList.remove('is-placeholder'); document.getElementById('pic7Hint').style.display='none';"
+                        onerror="this.style.display='none';">
+                    <div class="slot-hint" id="pic7Hint">
+                        <strong>Ô ảnh 4</strong>
+                        <span>Thêm file <code>7.jpg</code></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. DỰ ĐỊNH TƯƠNG LAI -->
+        <section class="card" id="tuong-lai">
+            <div class="section-head">
+                <h2 class="section-title">Dự định tương lai</h2>
+                <span class="section-code">06 / FUTURE</span>
+            </div>
+            <p style="font-size: 16px; color: var(--text-muted);">
+                Ngôi trường mơ ước hiện tại của mình là <strong style="color: var(--primary);">Trường Đại học Khoa học Tự nhiên (HUS)</strong> — nơi mình muốn tiếp tục theo đuổi đam mê khoa học và khám phá những điều mới mẻ.
+            </p>
+            <div class="yt-wrapper">
+                <iframe
+                    src="https://www.youtube.com/embed/fT4Jeb5rHGo"
+                    title="Trường ĐHKHTN - ĐHQGHN đổi mới – sáng tạo – hội nhập, vì một tương lai khoa học và tri thức bền vững"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <footer>
+            Made with 💜 by Nguyễn Đoàn Hải Ninh (12A4)
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            const storageKey = 'profile-theme-mode';
+
+            function applyTheme(mode) {
+                if (mode === 'dark') {
+                    root.setAttribute('data-theme', 'dark');
+                    icon.textContent = '☀️';
+                    label.textContent = 'Light mode';
+                } else {
+                    root.removeAttribute('data-theme');
+                    icon.textContent = '🌙';
+                    label.textContent = 'Dark mode';
+                }
+            }
+
+            const saved = localStorage.getItem(storageKey);
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+            toggle.addEventListener('click', () => {
+                const isDark = root.getAttribute('data-theme') === 'dark';
+                const next = isDark ? 'light' : 'dark';
+                localStorage.setItem(storageKey, next);
+                applyTheme(next);
+            });
+        })();
+    </script>
+</body>
+</html>

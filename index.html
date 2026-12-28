@@ -420,4 +420,337 @@
 
         .btn-primary {
             background: #fff;
-            color: #2a24
+            color: #2a2459;
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        /* Gaming Section */
+        .gaming-layout {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .gaming-note {
+            background: var(--surface-soft);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .gaming-note p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+        }
+
+        /* Future */
+        .yt-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            margin: 16px 0;
+        }
+
+        .yt-wrapper iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .end-img-wrap {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .end-img {
+            width: 100%;
+            max-width: 360px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text);
+            opacity: 0.9;
+            font-size: 13px;
+            font-weight: 600;
+            padding-top: 6px;
+        }
+
+        @media (max-width: 720px) {
+            .gaming-layout {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                padding: 22px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Thanh điều hướng + nút bật/tắt Dark/Light mode -->
+        <nav class="topbar" aria-label="Điều hướng mục">
+            <div class="nav-links">
+                <a href="#thong-tin">Thông tin</a>
+                <a href="#thanh-tich">Thành tích</a>
+                <a href="#clb">CLB</a>
+                <a href="#game">Game</a>
+                <a href="#album">Album</a>
+                <a href="#tuong-lai">Tương lai</a>
+            </div>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Chuyển đổi giao diện sáng tối">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Dark mode</span>
+            </button>
+        </nav>
+
+        <!-- HERO -->
+        <header class="card hero">
+            <span class="badge">Science &amp; Personal Profile</span>
+            <br>
+            <img src="3.jpg" alt="Avatar Nguyễn Đoàn Hải Ninh" class="avatar">
+            <h1>Nguyễn Đoàn Hải Ninh</h1>
+            <p class="subtitle">
+                Học sinh lớp 12A4 — yêu thích Hóa học, Tiếng Anh, hoạt động ngoại khóa và những giờ giải trí cùng game.
+            </p>
+            <div class="quick-tags">
+                <span class="tag">🎓 12A4</span>
+                <span class="tag">🎂 07/10/2009</span>
+                <span class="tag">🧪 Hóa học &amp; Tiếng Anh</span>
+                <span class="tag">🏆 7.0 IELTS</span>
+            </div>
+        </header>
+
+        <!-- 01. THÔNG TIN CÁ NHÂN -->
+        <section class="card" id="thong-tin">
+            <div class="section-head">
+                <h2 class="section-title">Thông tin cá nhân</h2>
+                <span class="section-code">01 / PROFILE</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Họ và tên</div>
+                    <div class="info-value">Nguyễn Đoàn Hải Ninh</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Biệt danh</div>
+                    <div class="info-value">Nicotin hoặc Ni</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Tuổi</div>
+                    <div class="info-value">17</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Sinh nhật</div>
+                    <div class="info-value">07/10/2009</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Lớp</div>
+                    <div class="info-value">12A4</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Môn học yêu thích</div>
+                    <div class="info-value">Hóa học &amp; Tiếng Anh</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. THÀNH TÍCH (IELTS + KHUNG CHỪA ẢNH GIẢI NHÌ HSG HÓA) -->
+        <section class="card" id="thanh-tich">
+            <div class="section-head">
+                <h2 class="section-title">Thành tích học tập</h2>
+                <span class="section-code">02 / AWARDS</span>
+            </div>
+            <div class="achievements-grid">
+                <article class="ach-card">
+                    <div class="ach-top">
+                        <h3 class="ach-title">Chứng chỉ Tiếng Anh</h3>
+                        <span class="ach-pill">7.0 IELTS</span>
+                    </div>
+                    <div class="video-box">
+                        <iframe
+                            height="520"
+                            width="300"
+                            src="https://www.tiktok.com/player/v1/7677926766463257874?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                            title="finale #ielts #idp"
+                            allowfullscreen
+                            loading="lazy"></iframe>
+                    </div>
+                </article>
+
+                <article class="ach-card">
+                    <div class="ach-top">
+                        <h3 class="ach-title">HSG cấp Thành phố — Hóa học</h3>
+                        <span class="ach-pill">Giải Nhì</span>
+                    </div>
+                    <div class="award-slot" id="hsgAwardSlot">
+                        <img
+                            src="hsg-hoa.jpg"
+                            alt="Ảnh giải Nhì kỳ thi học sinh giỏi cấp thành phố môn Hóa học"
+                            onload="document.getElementById('hsgFallback').style.display='none';"
+                            onerror="this.style.display='none';">
+                        <div class="award-placeholder" id="hsgFallback">
+                            <strong>Khung chừa ảnh Giải Nhì HSG Hóa học</strong>
+                            <span>Đặt ảnh vào thư mục repo với tên <code>hsg-hoa.jpg</code> để tự hiển thị.</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 03. CÂU LẠC BỘ -->
+        <section class="card" id="clb">
+            <div class="section-head">
+                <h2 class="section-title">Câu lạc bộ</h2>
+                <span class="section-code">03 / CLUB</span>
+            </div>
+            <div class="club-box">
+                <h3>SAGE CLUB HÒN GAI</h3>
+                <div class="club-meta">
+                    <span>📅 Ngày gia nhập: <strong>28/10/2025</strong></span>
+                    <span>📍 Câu lạc bộ giáo dục giới tính, phát triển bản thân</span>
+                </div>
+                <div class="club-actions">
+                    <a href="https://www.facebook.com/hongaisageclub" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        🌐 Fanpage CLB
+                    </a>
+                    <a href="https://www.facebook.com/hongaisageclub/posts/pfbid02MBkfYviiJGT21du1VSPHfcjDCQKp9pAt6ZmzfYYZGTXsABQe4pRQS9zBWJeH5ePel" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                        🎉 Post thông báo trúng tuyển
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. SỞ THÍCH & GAME (MỤC RIÊNG) -->
+        <section class="card" id="game">
+            <div class="section-head">
+                <h2 class="section-title">Sở thích &amp; Game</h2>
+                <span class="section-code">04 / GAMING</span>
+            </div>
+            <div class="gaming-layout">
+                <div class="gaming-note">
+                    <span class="badge" style="width: fit-content; margin-bottom: 4px;">🎮 Corner</span>
+                    <p><strong style="color: var(--text);">Sở thích:</strong> Nghe nhạc, chơi game.</p>
+                    <p>Khoảng thời gian tách khỏi sách vở, phòng thí nghiệm và đề ôn thi để thư giãn cùng nhịp điệu và thế giới game.</p>
+                </div>
+                <div class="video-box">
+                    <iframe
+                        height="520"
+                        width="300"
+                        src="https://www.tiktok.com/player/v1/7704257126717295890?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                        title="first time btw #fyp #viral #genshinimpact #mitya"
+                        allowfullscreen
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. ALBUM ẢNH -->
+        <section class="card" id="album">
+            <div class="section-head">
+                <h2 class="section-title">Góc lưu trữ ảnh</h2>
+                <span class="section-code">05 / GALLERY</span>
+            </div>
+            <div class="gallery">
+                <img src="5.jpg" alt="Random pic 1">
+                <img src="1.jpg" alt="Random pic 2">
+            </div>
+        </section>
+
+        <!-- 06. DỰ ĐỊNH TƯƠNG LAI -->
+        <section class="card" id="tuong-lai">
+            <div class="section-head">
+                <h2 class="section-title">Dự định tương lai</h2>
+                <span class="section-code">06 / FUTURE</span>
+            </div>
+            <p style="font-size: 16px; color: var(--text-muted);">
+                Ngôi trường mơ ước hiện tại của mình là <strong style="color: var(--primary);">Trường Đại học Khoa học Tự nhiên (HUS)</strong> — nơi mình muốn tiếp tục theo đuổi đam mê khoa học và khám phá những điều mới mẻ.
+            </p>
+            <div class="yt-wrapper">
+                <iframe
+                    src="https://www.youtube.com/embed/fT4Jeb5rHGo"
+                    title="Trường ĐHKHTN - ĐHQGHN đổi mới – sáng tạo – hội nhập, vì một tương lai khoa học và tri thức bền vững"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="end-img-wrap">
+                <img src="4.jpg" alt="Dự định tương lai" class="end-img">
+            </div>
+        </section>
+
+        <footer>
+            Made with 💜 by Nguyễn Đoàn Hải Ninh (12A4)
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            const storageKey = 'profile-theme-mode';
+
+            function applyTheme(mode) {
+                if (mode === 'dark') {
+                    root.setAttribute('data-theme', 'dark');
+                    icon.textContent = '☀️';
+                    label.textContent = 'Light mode';
+                } else {
+                    root.removeAttribute('data-theme');
+                    icon.textContent = '🌙';
+                    label.textContent = 'Dark mode';
+                }
+            }
+
+            const saved = localStorage.getItem(storageKey);
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+            toggle.addEventListener('click', () => {
+                const isDark = root.getAttribute('data-theme') === 'dark';
+                const next = isDark ? 'light' : 'dark';
+                localStorage.setItem(storageKey, next);
+                applyTheme(next);
+            });
+        })();
+    </script>
+</body>
+</html>

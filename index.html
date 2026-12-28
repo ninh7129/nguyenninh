@@ -360,26 +360,49 @@
             font-size: 12px;
         }
 
-        /* Club Card */
+        /* Club Banner: 1 bên chữ + gradient đậm, 1 bên gradient nhạt lộ ảnh */
         .club-box {
-            background: linear-gradient(135deg, #2a2459, #4a3bb8);
-            color: #fff;
+            position: relative;
             border-radius: 20px;
-            padding: 24px;
+            padding: 28px 26px;
+            color: #fff;
+            overflow: hidden;
+            min-height: 210px;
+            display: flex;
+            align-items: center;
+            /* Lớp 1: gradient đậm bên trái -> nhạt dần bên phải; Lớp 2: ảnh nền CLB */
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(29, 23, 66, 0.96) 0%,
+                    rgba(42, 36, 89, 0.90) 42%,
+                    rgba(74, 59, 184, 0.48) 72%,
+                    rgba(74, 59, 184, 0.14) 100%
+                ),
+                url('clb-banner.jpg') center right / cover no-repeat,
+                linear-gradient(135deg, #2a2459, #4a3bb8);
+            box-shadow: 0 10px 26px rgba(29, 23, 66, 0.25);
+        }
+
+        .club-content {
+            position: relative;
+            z-index: 2;
+            max-width: 62%;
         }
 
         .club-box h3 {
-            font-size: 21px;
+            font-size: 23px;
             font-weight: 800;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
         }
 
         .club-meta {
             display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
+            flex-direction: column;
+            gap: 4px;
             font-size: 14px;
-            color: #dcd8ff;
+            color: #e2deff;
             margin-bottom: 18px;
         }
 
@@ -411,9 +434,10 @@
         }
 
         .btn-outline {
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.16);
             color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(6px);
         }
 
         /* Club Activities */
@@ -641,6 +665,20 @@
             h1 {
                 font-size: 26px;
             }
+            .club-content {
+                max-width: 100%;
+            }
+            .club-box {
+                background:
+                    linear-gradient(
+                        180deg,
+                        rgba(29, 23, 66, 0.94) 0%,
+                        rgba(42, 36, 89, 0.80) 65%,
+                        rgba(74, 59, 184, 0.45) 100%
+                    ),
+                    url('clb-banner.jpg') center / cover no-repeat,
+                    linear-gradient(135deg, #2a2459, #4a3bb8);
+            }
         }
     </style>
 </head>
@@ -757,18 +795,20 @@
                 <span class="section-code">03 / CLUB</span>
             </div>
             <div class="club-box">
-                <h3>SAGE CLUB HÒN GAI</h3>
-                <div class="club-meta">
-                    <span>📅 Ngày gia nhập: <strong>28/10/2025</strong></span>
-                    <span>📍 Câu lạc bộ giáo dục giới tính, phát triển bản thân</span>
-                </div>
-                <div class="club-actions">
-                    <a href="https://www.facebook.com/hongaisageclub" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                        🌐 Fanpage CLB
-                    </a>
-                    <a href="https://www.facebook.com/hongaisageclub/posts/pfbid02MBkfYviiJGT21du1VSPHfcjDCQKp9pAt6ZmzfYYZGTXsABQe4pRQS9zBWJeH5ePel" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                        🎉 Post thông báo trúng tuyển
-                    </a>
+                <div class="club-content">
+                    <h3>SAGE CLUB HÒN GAI</h3>
+                    <div class="club-meta">
+                        <span>📅 Ngày gia nhập: <strong>28/10/2025</strong></span>
+                        <span>📍 Câu lạc bộ giáo dục giới tính, phát triển bản thân</span>
+                    </div>
+                    <div class="club-actions">
+                        <a href="https://www.facebook.com/hongaisageclub" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            🌐 Fanpage CLB
+                        </a>
+                        <a href="https://www.facebook.com/hongaisageclub/posts/pfbid02MBkfYviiJGT21du1VSPHfcjDCQKp9pAt6ZmzfYYZGTXsABQe4pRQS9zBWJeH5ePel" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            🎉 Post thông báo trúng tuyển
+                        </a>
+                    </div>
                 </div>
             </div>
 

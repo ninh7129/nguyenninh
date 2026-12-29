@@ -347,17 +347,27 @@
             padding: 20px;
         }
 
-        .award-placeholder strong {
-            color: var(--text);
-            font-size: 15px;
+        /* Club Sub-headings */
+        .club-sub-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
         }
 
-        .award-placeholder code {
-            background: var(--primary-soft);
-            color: var(--primary);
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-size: 12px;
+        .club-divider {
+            height: 1px;
+            background: var(--card-border);
+            margin: 28px 0 22px;
+            opacity: 0.7;
         }
 
         /* Club Banner: 1 bên chữ + gradient đậm, 1 bên gradient nhạt lộ ảnh */
@@ -370,7 +380,6 @@
             min-height: 210px;
             display: flex;
             align-items: center;
-            /* Lớp 1: gradient đậm bên trái -> nhạt dần bên phải; Lớp 2: ảnh nền CLB */
             background:
                 linear-gradient(
                     90deg,
@@ -518,6 +527,231 @@
             transform: translateY(-1px);
         }
 
+        /* ==========================================
+           OTHER CLUBS — AUTO-SLIDE CENTER CAROUSEL
+           ========================================== */
+        .clubs-carousel-wrap {
+            position: relative;
+            overflow: hidden;
+            padding: 18px 0 8px;
+            border-radius: 20px;
+        }
+
+        .clubs-carousel-stage {
+            position: relative;
+            height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .other-club-card {
+            position: absolute;
+            width: min(440px, 84%);
+            background: var(--surface-soft);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition:
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.65s ease,
+                filter 0.65s ease,
+                border-color 0.35s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Trạng thái vị trí thẻ */
+        .other-club-card.is-active {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+            filter: blur(0);
+            z-index: 5;
+            border-color: var(--primary);
+            cursor: default;
+        }
+
+        .other-club-card.is-prev {
+            transform: translateX(-62%) scale(0.78);
+            opacity: 0.42;
+            filter: blur(1.5px);
+            z-index: 3;
+        }
+
+        .other-club-card.is-next {
+            transform: translateX(62%) scale(0.78);
+            opacity: 0.42;
+            filter: blur(1.5px);
+            z-index: 3;
+        }
+
+        .other-club-card.is-hidden {
+            transform: translateX(0) scale(0.6);
+            opacity: 0;
+            filter: blur(3px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .other-club-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .club-avt-slot {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .club-avt-slot.is-placeholder {
+            border-style: dashed;
+        }
+
+        .club-avt-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .other-club-info h4 {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .other-club-info span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .other-club-acts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .mini-act-slot {
+            position: relative;
+            height: 145px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .mini-act-slot.is-placeholder {
+            border: 2px dashed rgba(91, 77, 245, 0.4);
+        }
+
+        .mini-act-slot img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mini-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .mini-hint code {
+            display: inline-block;
+            margin-top: 4px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 10px;
+        }
+
+        .other-club-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Carousel Controls */
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .carousel-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--card-border);
+            background: var(--surface-soft);
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .carousel-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.08);
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            border: none;
+            background: var(--text-muted);
+            opacity: 0.35;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.is-active {
+            width: 22px;
+            background: var(--primary);
+            opacity: 1;
+        }
+
         /* Hobbies Split: Game & Music */
         .hobbies-grid {
             display: grid;
@@ -546,28 +780,10 @@
             border-radius: 14px;
             border: 2px dashed rgba(91, 77, 245, 0.4);
             background: var(--card-bg);
-            padding: 20px;
+            padding: 10px;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            gap: 8px;
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .music-slot strong {
-            color: var(--text);
-            font-size: 15px;
-        }
-
-        .music-slot code {
-            background: var(--primary-soft);
-            color: var(--primary);
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-size: 12px;
         }
 
         /* Gallery 4 slots (2x2) */
@@ -679,6 +895,15 @@
                     url('clb-banner.jpg') center / cover no-repeat,
                     linear-gradient(135deg, #2a2459, #4a3bb8);
             }
+            .clubs-carousel-stage {
+                height: 390px;
+            }
+            .other-club-card.is-prev {
+                transform: translateX(-82%) scale(0.75);
+            }
+            .other-club-card.is-next {
+                transform: translateX(82%) scale(0.75);
+            }
         }
     </style>
 </head>
@@ -696,7 +921,7 @@
             </div>
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="Chuyển đổi giao diện sáng tối">
                 <span id="themeIcon">🌙</span>
-                <span id="themeLabel">Dark mode</span>
+                <span id="themeLabel">Dark</span>
             </button>
         </nav>
 
@@ -779,8 +1004,7 @@
                             alt="Ảnh giải Nhì kỳ thi học sinh giỏi cấp thành phố môn Hóa học"
                             onload="document.getElementById('hsgFallback').style.display='none';"
                             onerror="this.style.display='none';">
-                        <div class="award-placeholder" id="hsgFallback">
-                        </div>
+                        <div class="award-placeholder" id="hsgFallback"></div>
                     </div>
                 </article>
             </div>
@@ -792,6 +1016,9 @@
                 <h2 class="section-title">Câu lạc bộ</h2>
                 <span class="section-code">03 / CLUB</span>
             </div>
+
+            <!-- PHẦN 1: CLB TUI ĐÃ THAM GIA -->
+            <span class="club-sub-label">★ CLB tui đã tham gia</span>
             <div class="club-box">
                 <div class="club-content">
                     <h3>SAGE CLUB HÒN GAI</h3>
@@ -848,6 +1075,168 @@
                     </a>
                 </article>
             </div>
+
+            <div class="club-divider"></div>
+
+            <!-- PHẦN 2: CLB KHÁC (THANH TRƯỢT TỰ ĐỘNG CENTER-FOCUS) -->
+            <span class="club-sub-label">✦ Các CLB khác</span>
+            <div class="clubs-carousel-wrap" id="otherClubsCarousel">
+                <div class="clubs-carousel-stage">
+                    <!-- CLB khác 1 -->
+                    <article class="other-club-card" data-index="0">
+                        <div class="other-club-head">
+                            <div class="club-avt-slot is-placeholder">
+                                <img
+                                    src="other-club-1-avt.jpg"
+                                    alt="Avatar CLB 1"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <span>AVT</span>
+                            </div>
+                            <div class="other-club-info">
+                                <h4>Tên CLB khác 1</h4>
+                                <span>Mô tả ngắn / lĩnh vực của CLB</span>
+                            </div>
+                        </div>
+                        <div class="other-club-acts">
+                            <div class="mini-act-slot is-placeholder">
+                                <img
+                                    src="other-club-1-act1.jpg"
+                                    alt="Hoạt động 1 - CLB 1"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <div class="mini-hint">Hoạt động 1<br><code>other-club-1-act1.jpg</code></div>
+                            </div>
+                            <div class="mini-act-slot is-placeholder">
+                                <img
+                                    src="other-club-1-act2.jpg"
+                                    alt="Hoạt động 2 - CLB 1"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <div class="mini-hint">Hoạt động 2<br><code>other-club-1-act2.jpg</code></div>
+                            </div>
+                        </div>
+                        <p class="other-club-desc">Bạn có thể sửa tên CLB, mô tả ngắn và thay file ảnh avatar + 2 ảnh hoạt động.</p>
+                    </article>
+
+                    <!-- CLB khác 2 -->
+                    <article class="other-club-card" data-index="1">
+                        <div class="other-club-head">
+                            <div class="club-avt-slot is-placeholder">
+                                <img
+                                    src="other-club-2-avt.jpg"
+                                    alt="Avatar CLB 2"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <span>AVT</span>
+                            </div>
+                            <div class="other-club-info">
+                                <h4>Tên CLB khác 2</h4>
+                                <span>Mô tả ngắn / lĩnh vực của CLB</span>
+                            </div>
+                        </div>
+                        <div class="other-club-acts">
+                            <div class="mini-act-slot is-placeholder">
+                                <img
+                                    src="other-club-2-act1.jpg"
+                                    alt="Hoạt động 1 - CLB 2"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <div class="mini-hint">Hoạt động 1<br><code>other-club-2-act1.jpg</code></div>
+                            </div>
+                            <div class="mini-act-slot is-placeholder">
+                                <img
+                                    src="other-club-2-act2.jpg"
+                                    alt="Hoạt động 2 - CLB 2"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <div class="mini-hint">Hoạt động 2<br><code>other-club-2-act2.jpg</code></div>
+                            </div>
+                        </div>
+                        <p class="other-club-desc">Bạn có thể sửa tên CLB, mô tả ngắn và thay file ảnh avatar + 2 ảnh hoạt động.</p>
+                    </article>
+
+                    <!-- CLB khác 3 -->
+                    <article class="other-club-card" data-index="2">
+                        <div class="other-club-head">
+                            <div class="club-avt-slot is-placeholder">
+                                <img
+                                    src="other-club-3-avt.jpg"
+                                    alt="Avatar CLB 3"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <span>AVT</span>
+                            </div>
+                            <div class="other-club-info">
+                                <h4>Tên CLB khác 3</h4>
+                                <span>Mô tả ngắn / lĩnh vực của CLB</span>
+                            </div>
+                        </div>
+                        <div class="other-club-acts">
+                            <div class="mini-act-slot is-placeholder">
+                                <img
+                                    src="other-club-3-act1.jpg"
+                                    alt="Hoạt động 1 - CLB 3"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <div class="mini-hint">Hoạt động 1<br><code>other-club-3-act1.jpg</code></div>
+                            </div>
+                            <div class="mini-act-slot is-placeholder">
+                                <img
+                                    src="other-club-3-act2.jpg"
+                                    alt="Hoạt động 2 - CLB 3"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <div class="mini-hint">Hoạt động 2<br><code>other-club-3-act2.jpg</code></div>
+                            </div>
+                        </div>
+                        <p class="other-club-desc">Bạn có thể sửa tên CLB, mô tả ngắn và thay file ảnh avatar + 2 ảnh hoạt động.</p>
+                    </article>
+
+                    <!-- CLB khác 4 -->
+                    <article class="other-club-card" data-index="3">
+                        <div class="other-club-head">
+                            <div class="club-avt-slot is-placeholder">
+                                <img
+                                    src="other-club-4-avt.jpg"
+                                    alt="Avatar CLB 4"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <span>AVT</span>
+                            </div>
+                            <div class="other-club-info">
+                                <h4>Tên CLB khác 4</h4>
+                                <span>Mô tả ngắn / lĩnh vực của CLB</span>
+                            </div>
+                        </div>
+                        <div class="other-club-acts">
+                            <div class="mini-act-slot is-placeholder">
+                                <img
+                                    src="other-club-4-act1.jpg"
+                                    alt="Hoạt động 1 - CLB 4"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <div class="mini-hint">Hoạt động 1<br><code>other-club-4-act1.jpg</code></div>
+                            </div>
+                            <div class="mini-act-slot is-placeholder">
+                                <img
+                                    src="other-club-4-act2.jpg"
+                                    alt="Hoạt động 2 - CLB 4"
+                                    onload="this.parentElement.classList.remove('is-placeholder'); this.nextElementSibling.style.display='none';"
+                                    onerror="this.style.display='none';">
+                                <div class="mini-hint">Hoạt động 2<br><code>other-club-4-act2.jpg</code></div>
+                            </div>
+                        </div>
+                        <p class="other-club-desc">Bạn có thể sửa tên CLB, mô tả ngắn và thay file ảnh avatar + 2 ảnh hoạt động.</p>
+                    </article>
+                </div>
+
+                <div class="carousel-controls">
+                    <button type="button" class="carousel-btn" id="clubPrev" aria-label="CLB trước">&#8249;</button>
+                    <div class="carousel-dots" id="clubDots"></div>
+                    <button type="button" class="carousel-btn" id="clubNext" aria-label="CLB tiếp theo">&#8250;</button>
+                </div>
+            </div>
         </section>
 
         <!-- 04. SỞ THÍCH (GAME + NHẠC) -->
@@ -869,7 +1258,7 @@
                             height="420"
                             width="240"
                             src="https://www.tiktok.com/player/v1/7704257126717295890?embed_from=webapp_share&music_info=1&description=1&autoplay=0&muted=1"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                            allow="accelerometer; autoplay=0; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
                             title="first time btw #fyp #viral #genshinimpact #mitya"
                             allowfullscreen
                             loading="lazy"></iframe>
@@ -953,6 +1342,7 @@
     </div>
 
     <script>
+        /* Theme Toggle */
         (function () {
             const root = document.documentElement;
             const toggle = document.getElementById('themeToggle');
@@ -982,6 +1372,91 @@
                 localStorage.setItem(storageKey, next);
                 applyTheme(next);
             });
+        })();
+
+        /* Auto-Slide Center-Focus Carousel cho Các CLB khác */
+        (function () {
+            const wrap = document.getElementById('otherClubsCarousel');
+            if (!wrap) return;
+
+            const cards = Array.from(wrap.querySelectorAll('.other-club-card'));
+            const dotsWrap = document.getElementById('clubDots');
+            const prevBtn = document.getElementById('clubPrev');
+            const nextBtn = document.getElementById('clubNext');
+            const total = cards.length;
+            let current = 0;
+            let timer = null;
+
+            const dots = cards.map((_, i) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot';
+                dot.setAttribute('aria-label', `Xem CLB ${i + 1}`);
+                dot.addEventListener('click', () => goTo(i));
+                dotsWrap.appendChild(dot);
+                return dot;
+            });
+
+            function render() {
+                const prevIndex = (current - 1 + total) % total;
+                const nextIndex = (current + 1) % total;
+
+                cards.forEach((card, i) => {
+                    card.classList.remove('is-active', 'is-prev', 'is-next', 'is-hidden');
+                    if (i === current) {
+                        card.classList.add('is-active');
+                    } else if (i === prevIndex) {
+                        card.classList.add('is-prev');
+                    } else if (i === nextIndex) {
+                        card.classList.add('is-next');
+                    } else {
+                        card.classList.add('is-hidden');
+                    }
+                });
+
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('is-active', i === current);
+                });
+            }
+
+            function goTo(index) {
+                current = (index + total) % total;
+                render();
+                restartAuto();
+            }
+
+            function startAuto() {
+                if (timer) return;
+                timer = setInterval(() => {
+                    current = (current + 1) % total;
+                    render();
+                }, 3800);
+            }
+
+            function stopAuto() {
+                clearInterval(timer);
+                timer = null;
+            }
+
+            function restartAuto() {
+                stopAuto();
+                startAuto();
+            }
+
+            cards.forEach((card, i) => {
+                card.addEventListener('click', () => {
+                    if (i !== current) goTo(i);
+                });
+            });
+
+            prevBtn.addEventListener('click', () => goTo(current - 1));
+            nextBtn.addEventListener('click', () => goTo(current + 1));
+
+            wrap.addEventListener('mouseenter', stopAuto);
+            wrap.addEventListener('mouseleave', startAuto);
+
+            render();
+            startAuto();
         })();
     </script>
 </body>
